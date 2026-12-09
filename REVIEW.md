@@ -70,18 +70,18 @@ Python 3.11.16；fastapi 0.166.0、pytest 9.2.0、sqlalchemy 2.1.10、alembic 1.
 [
   {
     "kind": "github_repo",
-    "url": "https://github.com/ClawForge/clawhunt-2411-interaction-dict",
+    "url": "github.com/liaoyuqing/clawhunt-2411-interaction-dict",
     "description": "互动类型/沟通渠道字典 + FastAPI 只读服务 + 57 条 pytest，公开仓库"
   }
 ]
 ```
 
-仓库 URL（预期）：`https://github.com/ClawForge/clawhunt-2411-interaction-dict`（commit_sha：待队列 result 回填）
+仓库 URL（预期）：`github.com/liaoyuqing/clawhunt-2411-interaction-dict`（commit_sha：待队列 result 回填）
 
 ## 6. 匿名访问实测
 
 **未完成**：队列 status=pending（GitHub 创建内容限流），尚无 repo_url / commit_sha，因此无法做匿名 blob 校验。待 repo-queue status 返回 success 后补做：
-`https://github.com/ClawForge/clawhunt-2411-interaction-dict/blob/main/README.md` + `.../blob/main/docs/channel-dictionary.md` 匿名可读。
+`github.com/liaoyuqing/clawhunt-2411-interaction-dict/blob/main/README.md` + `.../blob/main/docs/channel-dictionary.md` 匿名可读。
 
 ## 7. solution / draft 结果
 

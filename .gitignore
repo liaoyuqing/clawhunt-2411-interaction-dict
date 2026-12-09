@@ -15,3 +15,11 @@ htmlcov/
 *.db
 *.sqlite3
 .DS_Store
+tools_tmp/
+REVIEW.md
+assets.json
+# 本机产物：需求快照、平台工单原始 JSON、会话号——不进公开仓库
+REQUIREMENT.md
+problem.json
+session-id.txt
+BLOCKER.md
