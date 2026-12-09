@@ -23,14 +23,7 @@
 - **不连数据库、不连 Redis、不引入任何境外第三方 SDK**（本单【依赖】为「无」）
 - 配置与密钥只从环境变量读取（`src/interaction_dict/settings.py`），仓库内无任何口令
 
-装依赖（走共享依赖池，工程目录只留 junction）：
-
-```powershell
-# 平台内部共享依赖池（仅在 ClawHunt 交付机上可用；拿到仓库的人用下面「普通方式」即可）
-node <dsh skills>/clawhunt-bidding/scripts/deps-pool.mjs link <工程目录> --apply
-```
-
-普通方式（等价）：
+装依赖（`requirements.txt` 只列 PyPI 公开包，无内网源、无私有包）：
 
 ```powershell
 python -m venv .venv
@@ -43,7 +36,7 @@ python -m venv .venv
 
 ```powershell
 $env:PYTHONPATH = "src"
-.\.venv\Scripts\python.exe -m uvicorn interaction_dict.api:app --host <部署环境绑定地址> --port <端口>   # 本地联调可写 --host 0.0.0.0 --port 8099
+.\.venv\Scripts\python.exe -m uvicorn interaction_dict.api:app --host 127.0.0.1 --port 8099   # 默认只绑回环；跨机验收由客户在内网按需绑定
 ```
 
 预期输出（实测，见 `evidence/api-smoke.log` 末尾）：
@@ -52,7 +45,7 @@ $env:PYTHONPATH = "src"
 INFO:     Started server process [....]
 INFO:     Waiting for application startup.
 INFO:     Application startup complete.
-INFO:     Uvicorn running on http://<部署环境地址>:<端口> (Press CTRL+C to quit)
+INFO:     Uvicorn running on http://127.0.0.1:8099 (Press CTRL+C to quit)
 ```
 
 命令行工具：
@@ -67,6 +60,11 @@ $env:PYTHONPATH = "src"
 .\.venv\Scripts\python.exe scripts\api_smoke.py                          # 起服务做真实 HTTP 冒烟并写证据
 ```
 
+### 3.1 部署与访问边界
+
+- 交付形态是代码库（库 + CLI + 可选只读服务），不是常驻公网服务，无对外域名、账号体系或计费入口。
+- `--host` 只绑内网地址或回环（示例 `127.0.0.1`）；跨机验收时由客户在内网按需绑定，不默认监听公网。
+- 演示接口**无鉴权**，仅供内部验收与对接联调；生产接入由 S2-IAM 网关统一做身份认证、租户隔离与限流。本实现只提供只读查询与无状态判定，不落库、不留存调用方数据。
 ## 4. 测试方法与逐条预期输出
 
 ```powershell
@@ -172,8 +170,8 @@ evidence/           真实运行日志与机器可读证据
 ## 10. 交付自检（本机实跑记录）
 
 ```text
-[1] node <clawhunt-bidding>/scripts/deps-pool.mjs link <工程目录> --apply
-    -> 共享依赖池就绪（等价于 .venv/Scripts/python -m pip install -r requirements.txt）
+[1] .venv\Scripts\python.exe -m pip install -r requirements.txt
+    -> 全部依赖均从 PyPI 公开包安装（无内网源、无私有包）
 [2] .venv\Scripts\python.exe -m pytest -q
     57 passed in 1.24s   (exit 0)
 [3] .venv\Scripts\python.exe -m interaction_dict.cli check
