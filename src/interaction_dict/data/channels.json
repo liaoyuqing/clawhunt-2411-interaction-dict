@@ -1,0 +1,81 @@
+{
+  "dictionary": "channel",
+  "title": "沟通渠道字典",
+  "version": "1.0.0",
+  "updated_at": "2026-12-09",
+  "note": "沟通渠道描述「这次互动发生在哪个触点」，用于渠道结构分析与健康分维度；编码一经发布只增不改。",
+  "items": [
+    {
+      "code": "CH_FACE_TO_FACE",
+      "name": "面谈",
+      "counts_as_effective": true,
+      "weight": 3,
+      "channel_group": "线下",
+      "sort_order": 10,
+      "description": "在会员空间现场或客户现场的面对面沟通，含会议室、洽谈区、展厅等场景，触点价值最高。"
+    },
+    {
+      "code": "CH_PHONE",
+      "name": "电话",
+      "counts_as_effective": true,
+      "weight": 2,
+      "channel_group": "线下",
+      "sort_order": 20,
+      "description": "语音通话，含座机与手机；未接通不计有效互动，按未触达尝试记录。"
+    },
+    {
+      "code": "CH_WECOM",
+      "name": "企业微信",
+      "counts_as_effective": true,
+      "weight": 1.5,
+      "channel_group": "线上",
+      "sort_order": 30,
+      "description": "通过企业微信（企业侧账号与成员）进行的沟通，便于留痕与多人协同，优于个人微信。"
+    },
+    {
+      "code": "CH_WECHAT",
+      "name": "个人微信",
+      "counts_as_effective": true,
+      "weight": 1,
+      "channel_group": "线上",
+      "sort_order": 40,
+      "description": "通过个人微信进行的沟通，覆盖面广但留痕与合规性弱于企业微信。"
+    },
+    {
+      "code": "CH_EMAIL",
+      "name": "邮件",
+      "counts_as_effective": true,
+      "weight": 1,
+      "channel_group": "线上",
+      "sort_order": 50,
+      "description": "正式邮件往来，适合方案、合同与纪要类沟通，可作为留痕凭证。"
+    },
+    {
+      "code": "CH_MINI_PROGRAM",
+      "name": "小程序消息",
+      "counts_as_effective": true,
+      "weight": 0.5,
+      "channel_group": "线上",
+      "sort_order": 60,
+      "description": "会员端小程序内的会话消息与订阅消息；会员主动发起的会话按线上消息记，纯系统推送按系统事件记。"
+    },
+    {
+      "code": "CH_EVENT_SITE",
+      "name": "活动现场",
+      "counts_as_effective": true,
+      "weight": 1.5,
+      "channel_group": "线下",
+      "sort_order": 70,
+      "description": "平台活动现场（沙龙、路演、对接会）现场沟通，与活动参与类型配合使用。"
+    },
+    {
+      "code": "CH_VIDEO_MEETING",
+      "name": "视频会议",
+      "counts_as_effective": true,
+      "weight": 1.5,
+      "channel_group": "线上",
+      "sort_order": 80,
+      "description": "以视频会议方式完成的线上沟通（含线上路演与需求评审会），与活动现场同属有会议纪要的高质量触点。"
+    }
+  ]
+}

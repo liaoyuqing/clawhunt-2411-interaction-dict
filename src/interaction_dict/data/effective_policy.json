@@ -1,0 +1,115 @@
+{
+  "policy": "effective_interaction",
+  "version": "1.0.0",
+  "updated_at": "2026-12-09",
+  "statement": "有效互动口径：一条互动记录只有同时满足「互动类型在字典中标记 counts_as_effective=true」「该类型要求的判定条件全部满足（需要对方回应的必须有回应，需要供需双方确认的必须双方都确认）」「记录由人工产生而非系统自动触发」「记录含实质沟通内容」四个条件时，才计入有效互动次数，并按该互动类型字典里的权重计入有效互动权重和；任何一条不满足，有效互动次数与有效互动权重都记 0，该类型的字典权重降级为触达活跃参考权重，只参与触达活跃度参考分的计算，不进入有效互动权重和。沟通渠道只描述互动发生在哪个触点，用于渠道结构分析，不单独决定一条互动是否有效；当同一类型的权重在不同渠道之间不一致时，以互动类型字典的权重为准，渠道权重只用于渠道结构维度的加权分析。系统事件（如登录、报名、资料提交、纯消息推送）与未触达尝试（如电话未接通、微信未回应）按字典标记一律不计入有效互动，但保留在互动记录与触达活跃参考分中，用于评估会员是否被持续触达。",
+  "rules": [
+    "R1 类型闸门：互动类型的 counts_as_effective=false（如系统事件、未触达尝试）时，直接判定不计入有效互动，有效互动权重记 0，其权重只计入触达活跃参考权重。",
+    "R2 人工闸门：记录由系统自动产生（system_generated=true）时不计入有效互动，即使其类型本身标记可计入。",
+    "R3 实质性闸门：记录不含实质沟通内容（substantive=false，如无内容留言、未读即归档）时不计入有效互动。",
+    "R4 回应闸门：互动类型要求对方有回应（requires_counterpart_response=true）而本次未获回应时不计入有效互动。",
+    "R5 双方确认闸门：互动类型要求供需双方确认（requires_both_confirmation=true）而本次未全部确认时不计入有效互动。",
+    "R6 计入规则：R1 到 R5 全部通过时计入有效互动一次，并按该互动类型的字典权重累加到有效互动权重和。",
+    "R7 渠道不改变有效性：沟通渠道只用于渠道结构分析与渠道维度加权，不单独改变某条互动的有效性判定；有效性只看互动类型与记录事实。",
+    "R8 权重口径：权重为建议初值，上线后按真实互动数据回归校准；权重调整只改字典，不改历史记录。",
+    "R9 口径唯一来源：本口径与互动类型字典、沟通渠道字典同源于 src/interaction_dict/data/ 下的 JSON，文档与接口均由该数据源生成，避免多处各写一份而漂移。"
+  ],
+  "examples": [
+    {
+      "example_id": "EX-01",
+      "title": "面谈未落实：拜访未约到，判定为未触达尝试",
+      "background": "会员经理 A 上门拜访「云启智能（虚构会员企业）」负责人，事前未约到时间，当天到前台被告知负责人不在，只在前台留下名片，没有与负责人产生任何沟通。",
+      "interaction_type_code": "ITV_NO_CONTACT",
+      "channel_code": "CH_FACE_TO_FACE",
+      "facts": [
+        "到访现场仅在前台停留约两分钟",
+        "负责人不在场，双方没有对话",
+        "名片一张留存在前台，无后续回应"
+      ],
+      "record": {
+        "interaction_type_code": "ITV_NO_CONTACT",
+        "channel_code": "CH_FACE_TO_FACE",
+        "counterpart_responded": false,
+        "both_sides_confirmed": false,
+        "substantive": false,
+        "system_generated": false,
+        "note": "未约到时间，仅留名片"
+      },
+      "expected_effective": false,
+      "expected_weight": 0,
+      "expected_reason": "命中 R1：未触达尝试按字典标记 counts_as_effective=false，不计入有效互动；有效互动权重记 0，触达活跃参考权重同样为 0。渠道「面谈」不改变该结论。"
+    },
+    {
+      "example_id": "EX-02",
+      "title": "企业微信有效沟通：一次有回复的消息往返",
+      "background": "会员经理 B 在企业微信上把「星河智造（虚构会员企业）」的产线数字化需求发给对方运营负责人，对方当天回复并给出两版方案、约好次日视频会，记录含实质沟通内容。",
+      "interaction_type_code": "ITV_ONLINE_MESSAGE",
+      "channel_code": "CH_WECOM",
+      "facts": [
+        "消息发出后对方当日回复",
+        "回复内容包含方案要点与后续会议时间",
+        "记录为人工录入，非系统自动触发"
+      ],
+      "record": {
+        "interaction_type_code": "ITV_ONLINE_MESSAGE",
+        "channel_code": "CH_WECOM",
+        "counterpart_responded": true,
+        "both_sides_confirmed": false,
+        "substantive": true,
+        "system_generated": false,
+        "note": "有回复且有实质内容"
+      },
+      "expected_effective": true,
+      "expected_weight": 1,
+      "expected_reason": "命中 R6：线上消息标记 counts_as_effective=true，要求对方回应的条件已满足，记录含实质内容且由人工录入，按权重 1.0 计入有效互动。"
+    },
+    {
+      "example_id": "EX-03",
+      "title": "小程序订阅推送：不计入有效互动",
+      "background": "平台通过小程序订阅消息向「禾川新材料（虚构会员企业）」推送了活动提醒，对方没有打开会话，也没有回复。",
+      "interaction_type_code": "ITV_SYSTEM_EVENT",
+      "channel_code": "CH_MINI_PROGRAM",
+      "facts": [
+        "由系统订阅消息模板自动触发",
+        "会话未打开，无对方回应",
+        "无人工沟通内容"
+      ],
+      "record": {
+        "interaction_type_code": "ITV_SYSTEM_EVENT",
+        "channel_code": "CH_MINI_PROGRAM",
+        "counterpart_responded": false,
+        "both_sides_confirmed": false,
+        "substantive": false,
+        "system_generated": true,
+        "note": "系统订阅消息推送"
+      },
+      "expected_effective": false,
+      "expected_weight": 0,
+      "expected_reason": "命中 R1 与 R2：系统事件不计入有效互动且该记录由系统自动产生；有效互动权重记 0，触达活跃参考权重记 0.5，仅用于触达活跃参考分。"
+    },
+    {
+      "example_id": "EX-04",
+      "title": "资源引荐只确认一方：不计入有效互动",
+      "background": "平台把「北辰装备（虚构会员企业）」的精密加工产能引荐给「拓远科技（虚构会员企业）」，需求方确认有意向，供给方尚未回复，尚未形成实际对接。",
+      "interaction_type_code": "ITV_RESOURCE_INTRO",
+      "channel_code": "CH_EMAIL",
+      "facts": [
+        "需求方已确认意向",
+        "供给方未回复，未确认",
+        "尚未形成实际对接"
+      ],
+      "record": {
+        "interaction_type_code": "ITV_RESOURCE_INTRO",
+        "channel_code": "CH_EMAIL",
+        "counterpart_responded": true,
+        "both_sides_confirmed": false,
+        "substantive": true,
+        "system_generated": false,
+        "note": "仅需求方确认"
+      },
+      "expected_effective": false,
+      "expected_weight": 0,
+      "expected_reason": "命中 R5：资源引荐要求供需双方确认，本次仅需求方确认，故不计入有效互动，有效互动权重记 0，其权重 2.5 计入触达活跃参考权重。"
+    }
+  ]
+}

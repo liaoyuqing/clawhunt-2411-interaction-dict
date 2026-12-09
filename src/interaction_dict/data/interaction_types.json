@@ -1,0 +1,119 @@
+{
+  "dictionary": "interaction_type",
+  "title": "互动类型字典",
+  "version": "1.0.0",
+  "updated_at": "2026-12-09",
+  "note": "互动类型描述「这次互动发生了什么」，用于互动记录与健康分计算；编码一经发布只增不改。",
+  "items": [
+    {
+      "code": "ITV_FACE_TO_FACE",
+      "name": "面谈",
+      "counts_as_effective": true,
+      "weight": 3,
+      "requires_counterpart_response": false,
+      "requires_both_confirmation": false,
+      "record_scope": "人工",
+      "sort_order": 10,
+      "description": "会员经理与会员企业代表当面沟通，含需求梳理、方案讲解、商务洽谈；一次面谈记一条互动记录，可附多张纪要。"
+    },
+    {
+      "code": "ITV_RESOURCE_INTRO",
+      "name": "资源引荐对接",
+      "counts_as_effective": true,
+      "weight": 2.5,
+      "requires_counterpart_response": false,
+      "requires_both_confirmation": true,
+      "record_scope": "人工",
+      "sort_order": 20,
+      "description": "平台把会员企业的供需资源做引荐并促成一次实际对接，须需求方与供给方双方确认后才算完成。"
+    },
+    {
+      "code": "ITV_PHONE_CALL",
+      "name": "电话沟通",
+      "counts_as_effective": true,
+      "weight": 2,
+      "requires_counterpart_response": true,
+      "requires_both_confirmation": false,
+      "record_scope": "人工",
+      "sort_order": 30,
+      "description": "以语音电话完成的沟通，须接通并有实质对话；未接通走未触达尝试，不走本类型。"
+    },
+    {
+      "code": "ITV_SITE_VISIT",
+      "name": "到访参观",
+      "counts_as_effective": true,
+      "weight": 2,
+      "requires_counterpart_response": true,
+      "requires_both_confirmation": false,
+      "record_scope": "人工",
+      "sort_order": 40,
+      "description": "会员企业到访空间参观展厅、样品间或参与现场演示，由人工接待并留有接待记录。"
+    },
+    {
+      "code": "ITV_EVENT_PARTICIPATION",
+      "name": "活动参与",
+      "counts_as_effective": true,
+      "weight": 1.5,
+      "requires_counterpart_response": false,
+      "requires_both_confirmation": false,
+      "record_scope": "人工",
+      "sort_order": 50,
+      "description": "会员企业代表参与平台组织的沙龙、路演或供需对接会；只有签到而无沟通的，按系统事件处理。"
+    },
+    {
+      "code": "ITV_ONLINE_MESSAGE",
+      "name": "线上消息",
+      "counts_as_effective": true,
+      "weight": 1,
+      "requires_counterpart_response": true,
+      "requires_both_confirmation": false,
+      "record_scope": "人工",
+      "sort_order": 60,
+      "description": "经企业微信、个人微信、小程序会话等即时消息完成的往返沟通，需有对方回应或确认。"
+    },
+    {
+      "code": "ITV_EMAIL",
+      "name": "邮件往来",
+      "counts_as_effective": true,
+      "weight": 1,
+      "requires_counterpart_response": true,
+      "requires_both_confirmation": false,
+      "record_scope": "人工",
+      "sort_order": 70,
+      "description": "以邮件完成的正式沟通（含方案、报价、纪要往来），以有回复为准，单向发送不算有效互动。"
+    },
+    {
+      "code": "ITV_RECEPTION_CONSULT",
+      "name": "咨询接待",
+      "counts_as_effective": true,
+      "weight": 1,
+      "requires_counterpart_response": true,
+      "requires_both_confirmation": false,
+      "record_scope": "人工",
+      "sort_order": 80,
+      "description": "前台或客服在访客登记、展会、公众号等入口处完成的浅层咨询接待，通常信息密度较低。"
+    },
+    {
+      "code": "ITV_SYSTEM_EVENT",
+      "name": "系统事件",
+      "counts_as_effective": false,
+      "weight": 0.5,
+      "requires_counterpart_response": false,
+      "requires_both_confirmation": false,
+      "record_scope": "系统",
+      "sort_order": 90,
+      "description": "系统自动产生的行为，如登录、报名、资料提交、消息触达提醒；无人参与沟通，不计入有效互动，权重仅用于触达活跃参考分。"
+    },
+    {
+      "code": "ITV_NO_CONTACT",
+      "name": "未触达尝试",
+      "counts_as_effective": false,
+      "weight": 0,
+      "requires_counterpart_response": false,
+      "requires_both_confirmation": false,
+      "record_scope": "人工",
+      "sort_order": 100,
+      "description": "人工尝试联系但未接通、未回应或被拒；计为触达尝试与线索消耗，不计入有效互动次数与权重。"
+    }
+  ]
+}

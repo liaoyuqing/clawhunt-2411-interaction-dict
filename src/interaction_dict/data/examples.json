@@ -1,0 +1,74 @@
+{
+  "policy": "effective_interaction",
+  "version": "1.0.0",
+  "examples": [
+    {
+      "example_id": "EX-01",
+      "title": "面谈未落实：拜访未约到，判定为未触达尝试",
+      "background": "会员经理 A 上门拜访「云启智能（虚构会员企业）」负责人，事前未约到时间，当天到前台被告知负责人不在，只在前台留下名片，没有与负责人产生任何沟通。",
+      "facts": [
+        "到访现场仅在前台停留约两分钟",
+        "负责人不在场，双方没有对话",
+        "名片一张留存在前台，无后续回应"
+      ],
+      "interaction_type_code": "ITV_NO_CONTACT",
+      "interaction_type_name": "未触达尝试",
+      "channel_code": "CH_FACE_TO_FACE",
+      "channel_name": "面谈",
+      "expected_effective": false,
+      "expected_weight": "0.00",
+      "expected_reason": "命中 R1：未触达尝试按字典标记 counts_as_effective=false，不计入有效互动；有效互动权重记 0，触达活跃参考权重同样为 0。渠道「面谈」不改变该结论。"
+    },
+    {
+      "example_id": "EX-02",
+      "title": "企业微信有效沟通：一次有回复的消息往返",
+      "background": "会员经理 B 在企业微信上把「星河智造（虚构会员企业）」的产线数字化需求发给对方运营负责人，对方当天回复并给出两版方案、约好次日视频会，记录含实质沟通内容。",
+      "facts": [
+        "消息发出后对方当日回复",
+        "回复内容包含方案要点与后续会议时间",
+        "记录为人工录入，非系统自动触发"
+      ],
+      "interaction_type_code": "ITV_ONLINE_MESSAGE",
+      "interaction_type_name": "线上消息",
+      "channel_code": "CH_WECOM",
+      "channel_name": "企业微信",
+      "expected_effective": true,
+      "expected_weight": "1.00",
+      "expected_reason": "命中 R6：线上消息标记 counts_as_effective=true，要求对方回应的条件已满足，记录含实质内容且由人工录入，按权重 1.0 计入有效互动。"
+    },
+    {
+      "example_id": "EX-03",
+      "title": "小程序订阅推送：不计入有效互动",
+      "background": "平台通过小程序订阅消息向「禾川新材料（虚构会员企业）」推送了活动提醒，对方没有打开会话，也没有回复。",
+      "facts": [
+        "由系统订阅消息模板自动触发",
+        "会话未打开，无对方回应",
+        "无人工沟通内容"
+      ],
+      "interaction_type_code": "ITV_SYSTEM_EVENT",
+      "interaction_type_name": "系统事件",
+      "channel_code": "CH_MINI_PROGRAM",
+      "channel_name": "小程序消息",
+      "expected_effective": false,
+      "expected_weight": "0.00",
+      "expected_reason": "命中 R1 与 R2：系统事件不计入有效互动且该记录由系统自动产生；有效互动权重记 0，触达活跃参考权重记 0.5，仅用于触达活跃参考分。"
+    },
+    {
+      "example_id": "EX-04",
+      "title": "资源引荐只确认一方：不计入有效互动",
+      "background": "平台把「北辰装备（虚构会员企业）」的精密加工产能引荐给「拓远科技（虚构会员企业）」，需求方确认有意向，供给方尚未回复，尚未形成实际对接。",
+      "facts": [
+        "需求方已确认意向",
+        "供给方未回复，未确认",
+        "尚未形成实际对接"
+      ],
+      "interaction_type_code": "ITV_RESOURCE_INTRO",
+      "interaction_type_name": "资源引荐对接",
+      "channel_code": "CH_EMAIL",
+      "channel_name": "邮件",
+      "expected_effective": false,
+      "expected_weight": "0.00",
+      "expected_reason": "命中 R5：资源引荐要求供需双方确认，本次仅需求方确认，故不计入有效互动，有效互动权重记 0，其权重 2.5 计入触达活跃参考权重。"
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+[
+  {
+    "ac": "AC1",
+    "status_item": "每个互动类型都写明是否计入有效互动与权重",
+    "expected": "10 个互动类型全部带 counts_as_effective 与 weight；缺字段的条目数为 0",
+    "actual": "互动类型 10 条；缺字段 0 条（缺失编码：无）",
+    "status": "PASS",
+    "evidence": "docs/interaction-type-dictionary.md; tests/test_dictionary.py"
+  },
+  {
+    "ac": "AC1",
+    "status_item": "每个沟通渠道都写明是否计入有效互动与权重",
+    "expected": "全部渠道带 counts_as_effective 与 weight；缺字段的条目数为 0",
+    "actual": "沟通渠道 8 条；缺字段 0 条（缺失编码：无）",
+    "status": "PASS",
+    "evidence": "docs/channel-dictionary.md; tests/test_dictionary.py"
+  },
+  {
+    "ac": "AC2",
+    "status_item": "渠道不少于 7 种",
+    "expected": "渠道数 >= 7，且含面谈/电话/企业微信/个人微信/邮件/小程序消息/活动现场",
+    "actual": "渠道数 8；需求点名的 7 种齐备：是",
+    "status": "PASS",
+    "evidence": "docs/channel-dictionary.md; tests/test_dictionary.py"
+  },
+  {
+    "ac": "AC3",
+    "status_item": "有效互动口径用一段话写清楚",
+    "expected": "口径为单段连续文字且长度足够（>=80 字符）",
+    "actual": "口径长度 424 字符；规则 9 条",
+    "status": "PASS",
+    "evidence": "docs/effective-interaction-policy.md; src/interaction_dict/data/effective_policy.json"
+  },
+  {
+    "ac": "AC3",
+    "status_item": "附 2 个虚构判定例子",
+    "expected": "判定例子 >= 2，且引擎回放结论与预期一致",
+    "actual": "判定例子 4 个；回放不一致 0 个",
+    "status": "PASS",
+    "evidence": "docs/effective-interaction-policy.md; tests/test_policy.py"
+  },
+  {
+    "ac": "需求原文",
+    "status_item": "每项写明编码、名称、是否计入有效互动、权重、说明",
+    "expected": "五要素齐全的条目缺失数 = 0",
+    "actual": "两条字典共 18 条；五要素缺失 0 条",
+    "status": "PASS",
+    "evidence": "docs/interaction-type-dictionary.md; docs/channel-dictionary.md"
+  },
+  {
+    "ac": "需求原文",
+    "status_item": "有效互动口径是「一段话」",
+    "expected": "statement 内无换行（单段）",
+    "actual": "statement 换行数 0",
+    "status": "PASS",
+    "evidence": "docs/effective-interaction-policy.md"
+  }
+]
