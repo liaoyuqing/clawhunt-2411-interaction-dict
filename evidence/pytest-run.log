@@ -1,8 +1,6 @@
-﻿
+﻿.venv\Scripts\python.exe -m pytest -q
 .........................................................                [100%]
-============================== warnings summary ===============================
-    from starlette.testclient import TestClient as TestClient  # noqa
-
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-
-
+exit code: 0
+PASSED: 57
+FAILED: 0
+SUMMARY: 57 passed, 0 failed

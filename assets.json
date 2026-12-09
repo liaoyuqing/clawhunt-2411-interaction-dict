@@ -1,7 +1,0 @@
-[
-  {
-    "kind": "github_repo",
-    "url": "https://github.com/liaoyuqing/clawhunt-2411-interaction-dict",
-    "description": "互动类型/沟通渠道字典 + FastAPI 只读服务 + 57 条 pytest，公开仓库"
-  }
-]

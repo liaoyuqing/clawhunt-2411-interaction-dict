@@ -1,2 +1,4 @@
-﻿互动类型 10 条；沟通渠道 8 条；口径规则 9 条；判定例子 4 个
+﻿.venv\Scripts\python.exe -m interaction_dict.cli check
+互动类型 10 条；沟通渠道 8 条；口径规则 9 条；判定例子 4 个
 全部硬约束通过
+exit code: 0

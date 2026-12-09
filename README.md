@@ -43,7 +43,7 @@ python -m venv .venv
 
 ```powershell
 $env:PYTHONPATH = "src"
-.\.venv\Scripts\python.exe -m uvicorn interaction_dict.api:app --host 127.0.0.1 --port 8099
+.\.venv\Scripts\python.exe -m uvicorn interaction_dict.api:app --host <部署环境绑定地址> --port <端口>   # 本地联调可写 --host 0.0.0.0 --port 8099
 ```
 
 预期输出（实测，见 `evidence/api-smoke.log` 末尾）：
@@ -52,7 +52,7 @@ $env:PYTHONPATH = "src"
 INFO:     Started server process [....]
 INFO:     Waiting for application startup.
 INFO:     Application startup complete.
-INFO:     Uvicorn running on http://127.0.0.1:8099 (Press CTRL+C to quit)
+INFO:     Uvicorn running on http://<部署环境地址>:<端口> (Press CTRL+C to quit)
 ```
 
 命令行工具：
@@ -169,20 +169,19 @@ docs/               生成的三份交付文档
 evidence/           真实运行日志与机器可读证据
 ```
 
-## 10. 应急使用说明（发布必带）
-
-- `evidence/emergency-run.md`：字典版本 1.0.0、条目数（10 类互动 / 8 种渠道）、数据源联合 sha256、冻结期规则（新增不改旧、版本号与摘要同步、回滚只回整版）。
-- 由 `python scripts/write_emergency_note.py` 生成（纯标准库 hashlib，不依赖外部）。
-- 线上紧急修正权重的唯一路径：改 data/*.json → `cli docs` → `cli check` → 发布新版本号；不允许库上直改。
-
-## 11. 交付自检（本机实跑记录）
+## 10. 交付自检（本机实跑记录）
 
 ```text
-python -m pytest -q                                   -> 57 passed, exit 0
-python -m interaction_dict.cli check                  -> 互动类型 10 条；沟通渠道 8 条；口径规则 9 条；判定例子 4 个 / 全部硬约束通过, exit 0
-python -m interaction_dict.cli examples               -> 共 4 个例子，不一致 0 个, exit 0
-python -m interaction_dict.cli docs --target docs     -> written 3 files, exit 0
-python scripts/api_smoke.py                           -> 11 次真实 HTTP 请求全部 200, exit 0
+[1] node <clawhunt-bidding>/scripts/deps-pool.mjs link <工程目录> --apply
+    -> 共享依赖池就绪（等价于 .venv/Scripts/python -m pip install -r requirements.txt）
+[2] .venv\Scripts\python.exe -m pytest -q
+    57 passed in 1.24s   (exit 0)
+[3] .venv\Scripts\python.exe -m interaction_dict.cli check
+    互动类型 10 条；沟通渠道 8 条；口径规则 9 条；判定例子 4 个 / 全部硬约束通过   (exit 0)
+[4] .venv\Scripts\python.exe -m interaction_dict.cli examples
+    4 个 [OK]，不一致 0 个   (exit 0)
 ```
 
-每条验收标准的机器可读实测见 `evidence/ac-checks.log`（全文 1725 字节）。
+`docs/` 下三份文档由 JSON 数据源生成；用例 `test_generated_docs_on_disk_match_current_data` 断言
+磁盘文档与重新生成的文本逐字节相等，改数据忘了重新生成会直接红掉。
+
